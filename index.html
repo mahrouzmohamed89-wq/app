@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المواعيد</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>إدارة المواعيد</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    لوحة التحكم
+                </a>
+                <a href="#calendar" class="nav-link" data-section="calendar">
+                    <i class="fas fa-calendar"></i>
+                    التقويم
+                </a>
+                <a href="#appointments" class="nav-link" data-section="appointments">
+                    <i class="fas fa-clock"></i>
+                    المواعيد
+                </a>
+                <a href="#clients" class="nav-link" data-section="clients">
+                    <i class="fas fa-users"></i>
+                    العملاء
+                </a>
+                <a href="#gallery" class="nav-link" data-section="gallery">
+                    <i class="fas fa-images"></i>
+                    معرض الصور
+                </a>
+            </nav>
+            <button class="add-appointment-btn" onclick="openAddAppointmentModal()">
+                <i class="fas fa-plus"></i>
+                موعد جديد
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <div class="page-header">
+                    <h2>لوحة التحكم</h2>
+                    <p>نظرة عامة على مواعيدك اليوم</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon today">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="today-appointments">8</h3>
+                            <p>مواعيد اليوم</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon week">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="week-appointments">32</h3>
+                            <p>مواعيد الأسبوع</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon clients">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-clients">156</h3>
+                            <p>إجمالي العملاء</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="monthly-revenue">$12,450</h3>
+                            <p>إيرادات الشهر</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Schedule -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3>جدول اليوم</h3>
+                        <span class="current-date" id="current-date"></span>
+                    </div>
+                    <div class="today-schedule" id="today-schedule">
+                        <!-- Today's appointments will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-section">
+                    <h3>إجراءات سريعة</h3>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="openAddAppointmentModal()">
+                            <i class="fas fa-plus"></i>
+                            إضافة موعد
+                        </button>
+                        <button class="quick-action-btn" onclick="openAddClientModal()">
+                            <i class="fas fa-user-plus"></i>
+                            عميل جديد
+                        </button>
+                        <button class="quick-action-btn" onclick="showSection('calendar')">
+                            <i class="fas fa-calendar"></i>
+                            عرض التقويم
+                        </button>
+                        <button class="quick-action-btn" onclick="generateReport()">
+                            <i class="fas fa-chart-bar"></i>
+                            تقرير شهري
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section id="calendar" class="section">
+            <div class="container">
+                <div class="page-header">
+                    <h2>التقويم</h2>
+                    <div class="calendar-controls">
+                        <button onclick="previousMonth()" class="calendar-nav-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <span id="calendar-month-year"></span>
+                        <button onclick="nextMonth()" class="calendar-nav-btn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <span class="legend-color available"></span>
+                        <span>متاح</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color booked"></span>
+                        <span>محجوز</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color busy"></span>
+                        <span>مشغول</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="appointments" class="section">
+            <div class="container">
+                <div class="page-header">
+                    <h2>إدارة المواعيد</h2>
+                    <div class="filters">
+                        <select id="status-filter" onchange="filterAppointments()">
+                            <option value="">جميع الحالات</option>
+                            <option value="confirmed">مؤكد</option>
+                            <option value="pending">في الانتظار</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                        <select id="service-filter" onchange="filterAppointments()">
+                            <option value="">جميع الخدمات</option>
+                            <option value="consultation">استشارة</option>
+                            <option value="treatment">علاج</option>
+                            <option value="checkup">فحص</option>
+                            <option value="surgery">جراحة</option>
+                        </select>
+                        <input type="date" id="date-filter" onchange="filterAppointments()">
+                        <input type="text" id="search-appointments" placeholder="البحث في المواعيد..." onkeyup="searchAppointments()">
+                    </div>
+                </div>
+
+                <div class="appointments-list" id="appointments-list">
+                    <!-- Appointments will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Clients Section -->
+        <section id="clients" class="section">
+            <div class="container">
+                <div class="page-header">
+                    <h2>إدارة العملاء</h2>
+                    <div class="client-actions">
+                        <button class="add-client-btn" onclick="openAddClientModal()">
+                            <i class="fas fa-user-plus"></i>
+                            إضافة عميل جديد
+                        </button>
+                        <input type="text" id="search-clients" placeholder="البحث في العملاء..." onkeyup="searchClients()">
+                    </div>
+                </div>
+
+                <div class="clients-grid" id="clients-grid">
+                    <!-- Clients will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <div class="page-header">
+                    <h2>معرض الصور</h2>
+                    <p>صور من العيادة والخدمات المقدمة</p>
+                </div>
+
+                <div class="gallery-categories">
+                    <button class="gallery-filter active" data-category="all">الكل</button>
+                    <button class="gallery-filter" data-category="clinic">العيادة</button>
+                    <button class="gallery-filter" data-category="equipment">المعدات</button>
+                    <button class="gallery-filter" data-category="staff">الطاقم</button>
+                    <button class="gallery-filter" data-category="services">الخدمات</button>
+                </div>
+
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Gallery images will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Appointment Modal -->
+    <div id="add-appointment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة موعد جديد</h3>
+                <button class="close-btn" onclick="closeAddAppointmentModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="add-appointment-form" onsubmit="addAppointment(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointment-client">العميل</label>
+                        <select id="appointment-client" required>
+                            <option value="">اختر العميل</option>
+                            <!-- Clients will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment-service">نوع الخدمة</label>
+                        <select id="appointment-service" required>
+                            <option value="">اختر الخدمة</option>
+                            <option value="consultation">استشارة</option>
+                            <option value="treatment">علاج</option>
+                            <option value="checkup">فحص</option>
+                            <option value="surgery">جراحة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointment-date">التاريخ</label>
+                        <input type="date" id="appointment-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment-time">الوقت</label>
+                        <input type="time" id="appointment-time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-duration">المدة (بالدقائق)</label>
+                    <select id="appointment-duration" required>
+                        <option value="30">30 دقيقة</option>
+                        <option value="60">60 دقيقة</option>
+                        <option value="90">90 دقيقة</option>
+                        <option value="120">120 دقيقة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-notes">ملاحظات</label>
+                    <textarea id="appointment-notes" rows="3" placeholder="أي ملاحظات إضافية..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeAddAppointmentModal()">إلغاء</button>
+                    <button type="submit">حفظ الموعد</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Client Modal -->
+    <div id="add-client-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة عميل جديد</h3>
+                <button class="close-btn" onclick="closeAddClientModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="add-client-form" onsubmit="addClient(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="client-name">الاسم الكامل</label>
+                        <input type="text" id="client-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">رقم الهاتف</label>
+                        <input type="tel" id="client-phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="client-email">البريد الإلكتروني</label>
+                        <input type="email" id="client-email">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-age">العمر</label>
+                        <input type="number" id="client-age" min="1" max="120">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="client-address">العنوان</label>
+                    <textarea id="client-address" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="client-notes">ملاحظات طبية</label>
+                    <textarea id="client-notes" rows="3" placeholder="أي معلومات طبية مهمة..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeAddClientModal()">إلغاء</button>
+                    <button type="submit">حفظ العميل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Appointment Details Modal -->
+    <div id="appointment-details-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>تفاصيل الموعد</h3>
+                <button class="close-btn" onclick="closeAppointmentDetailsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="appointment-details-content">
+                <div class="appointment-info">
+                    <div class="client-avatar">
+                        <img id="modal-client-avatar" src="" alt="">
+                    </div>
+                    <div class="appointment-meta">
+                        <h4 id="modal-client-name"></h4>
+                        <p id="modal-appointment-service"></p>
+                        <div class="appointment-datetime">
+                            <i class="fas fa-calendar"></i>
+                            <span id="modal-appointment-date"></span>
+                            <i class="fas fa-clock"></i>
+                            <span id="modal-appointment-time"></span>
+                        </div>
+                        <div class="appointment-status">
+                            <span id="modal-appointment-status" class="status-badge"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="appointment-notes">
+                    <h5>الملاحظات</h5>
+                    <p id="modal-appointment-notes"></p>
+                </div>
+                <div class="appointment-actions">
+                    <button class="btn-confirm" onclick="confirmAppointment()">
+                        <i class="fas fa-check"></i>
+                        تأكيد
+                    </button>
+                    <button class="btn-reschedule" onclick="rescheduleAppointment()">
+                        <i class="fas fa-calendar-alt"></i>
+                        إعادة جدولة
+                    </button>
+                    <button class="btn-cancel" onclick="cancelAppointment()">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="image-viewer-modal" class="modal">
+        <div class="modal-content image-viewer">
+            <button class="close-btn" onclick="closeImageViewer()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="viewer-image" src="" alt="">
+            <div class="image-navigation">
+                <button onclick="previousImage()" class="nav-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button onclick="nextImage()" class="nav-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
